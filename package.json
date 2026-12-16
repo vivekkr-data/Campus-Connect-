@@ -1,0 +1,41 @@
+{
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "campusconnect",
+  "version": "1.0.0",
+  "description": "Student marketplace, lost and found, resources and events for NIT Silchar",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node test.js",
+    "dev": "node --watch app.js",
+    "check": "node --check app.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "cloudinary": "^2.11.0",
+    "connect-flash": "^0.1.1",
+    "connect-mongo": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "ejs-mate": "^4.0.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "joi": "^18.2.3",
+    "method-override": "^3.0.0",
+    "mongodb-memory-server-core": "^10.4.3",
+    "mongoose": "^9.7.4",
+    "multer": "^2.2.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "passport-local-mongoose": "^9.1.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  },
+  "private": true
+}
