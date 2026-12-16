@@ -23,11 +23,11 @@ Open [localhost:8080/posts](http://localhost:8080/posts). The local database per
 
 ## Verify a student account
 
-Use an address ending in `@nits.ac.in` by default. For a local-only demo, use a fictional address such as `student123@nits.ac.in`. With no external database or mail service configured, read the six-digit code from the **server terminal**. Enter it in the same browser session within ten minutes. This simulates delivery for development. The account is created only after confirmation.
+Use any valid email address you can access. For a local-only demo, use a fictional address such as `student123@nits.ac.in`. With no external database or mail service configured, read the six-digit code from the **server terminal**. Enter it in the same browser session within ten minutes. This simulates delivery for development. The account is created only after confirmation.
 
-For live email, configure `MAIL_FROM` and one of `BREVO_API_KEY`, `RESEND_API_KEY` or `SMTP_URL`. See the [sender setup](docs/deployment.md). The terminal fallback is disabled with Atlas and in production. Verify the actual college email suffix before launch. Set `COLLEGE_DOMAINS` to a comma-separated list of approved domains. Subdomains must be listed separately.
+For live email, configure `MAIL_FROM` and one of `BREVO_API_KEY`, `RESEND_API_KEY` or `SMTP_URL`. See the [sender setup](docs/deployment.md). The terminal fallback is disabled with Atlas and in production.
 
-Forgot password uses a fresh code. A successful reset invalidates earlier sessions. Users upgrading from a build without verification should use Forgot password with an allowed college address. The local sample admin uses the demo credentials above.
+Forgot password uses a fresh code. A successful reset invalidates earlier sessions. Users upgrading from a build without verification should use Forgot password with their registered email address. The local sample admin uses the demo credentials above.
 
 ## Features
 
@@ -87,7 +87,7 @@ HTML forms use `_method` for PUT and DELETE. Mutating requests require a same-or
 
 Follow the [Render and MongoDB Atlas guide](docs/deployment.md). The [Render Blueprint](render.yaml) configures one web service.
 
-Use fictional data for demos. College email verification confirms inbox access. It does not independently prove enrolment. Club names are self-reported. Signed-in accounts can see author emails. Organisers, post owners and admins can see emails associated with relevant registrations or claims. Before inviting real students, review campus policies, add file scanning and set a data retention policy.
+Use fictional data for demos. Email verification confirms inbox access. It does not independently prove enrolment. Club names are self-reported. Signed-in accounts can see author emails. Organisers, post owners and admins can see emails associated with relevant registrations or claims. Before inviting real students, review campus policies, add file scanning and set a data retention policy.
 
 Sample photographs are from [Unsplash](docs/photos.md).
 

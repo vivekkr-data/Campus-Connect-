@@ -2,7 +2,7 @@
 module.exports = (req, res) => {
   if (!req.user.verified) {
     return req.logout(() => {
-      req.flash("error", "Use Forgot password to verify your college email.");
+      req.flash("error", "Use Forgot password to verify your email.");
       res.redirect("/login");
     });
   }

@@ -1,4 +1,3 @@
-process.env.COLLEGE_DOMAINS = "nits.ac.in";
 const { app, main } = require("./app"),
   request = require("supertest"),
   assert = require("node:assert/strict");
@@ -37,16 +36,17 @@ async function run() {
     await owner.get("/posts/new").expect(302).expect("Location", "/login");
     await post(owner, "/signup")
       .type("form")
-      .send({ name: "Test", email: "test@example.org", password: "abcdefgh" })
+      .send({ name: "Test", email: "invalid-address", password: "abcdefgh" })
       .expect(400);
     for (const agent of [owner, student]) {
-      const email = (agent === owner ? "owner" : "guest") + "@nits.ac.in";
+      const email = agent === owner ? "owner@nits.ac.in" : "guest@example.org";
       await post(agent, "/signup")
         .type("form")
         .send({ name: "Student", email, password: "abcdefgh" })
         .expect(302);
       await agent.get("/posts/new").expect(302);
       await verify(agent).send({ code: "000000" }).expect(400);
+      assert.equal(await User.exists({ email }), null);
       await verify(agent).send({ code: codes[email] }).expect(302);
       await agent.get("/posts/new").expect(200);
     }
@@ -176,7 +176,7 @@ async function run() {
       .expect(302);
     const event = "/posts/" + (await Post.findOne({ kind: "Events" })).id;
     await post(student, event + "/members").expect(302);
-    await owner.get(event).expect(/guest@nits.ac.in/);
+    await owner.get(event).expect(/guest@example.org/);
     // Claims can be withdrawn. A closed post accepts no new claims.
     await post(owner, "/posts")
       .type("form")
@@ -190,7 +190,7 @@ async function run() {
       .expect(302);
     const lost = "/posts/" + (await Post.findOne({ kind: "Lost" })).id;
     await post(student, lost + "/members").expect(302);
-    await owner.get(lost).expect(/guest@nits.ac.in/);
+    await owner.get(lost).expect(/guest@example.org/);
     await post(student, lost + "/members").expect(302);
     await post(owner, lost + "/close").expect(302);
     await post(student, lost + "/members").expect(400);
@@ -245,7 +245,7 @@ async function run() {
     await admin.get("/admin").expect(200);
     await owner.get("/profile").expect(200);
     await owner.get("/alerts").expect(200);
-    const target = await User.findOne({ email: "guest@nits.ac.in" });
+    const target = await User.findOne({ email: "guest@example.org" });
     await post(owner, "/messages/" + target.id)
       .type("form")
       .send({ text: "hello" })

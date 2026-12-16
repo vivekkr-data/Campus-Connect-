@@ -1,13 +1,6 @@
 const crypto = require("node:crypto");
 const User = require("../models/user");
 const { check, field } = require("../extrainfo/validation");
-const domains = (process.env.COLLEGE_DOMAINS || "nits.ac.in")
-  .toLowerCase()
-  .split(",")
-  .map((s) => s.trim());
-function allowed(email) {
-  return domains.includes(email.split("@").pop());
-}
 function digest(code) {
   return crypto.createHash("sha256").update(code).digest("hex");
 }
@@ -50,7 +43,7 @@ async function issue(req, details) {
 async function forgot(req, res) {
   const email = field(req.body.email, 160).toLowerCase();
   delete req.session.challenge;
-  const user = allowed(email) ? await User.findOne({ email }) : null;
+  const user = await User.findOne({ email });
   if (user) await issue(req, { email, reset: true, version: user.version });
   res.redirect("/reset");
 }
@@ -100,4 +93,4 @@ async function verify(req, res, next) {
     res.redirect(destination);
   });
 }
-module.exports = { issue, allowed, forgot, verify };
+module.exports = { issue, forgot, verify };
