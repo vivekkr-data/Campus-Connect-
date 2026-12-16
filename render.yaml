@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: campus-connect
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SECRET
+        generateValue: true
+      - key: ATLASDB_URL
+        sync: false
