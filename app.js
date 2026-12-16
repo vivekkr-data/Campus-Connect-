@@ -143,6 +143,7 @@ async function main(db_url) {
     next(new ExpressError(404, "Page not found")),
   );
   app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
     let status = err.statusCode || err.status || 500;
     if (err.name === "MulterError" || err.code === 11000) status = 400;
     if (err.name === "VersionError") {
@@ -185,7 +186,8 @@ async function start() {
   );
   require("./extrainfo/live")(app, server);
   async function stop() {
-    server.close();
+    // Socket.IO closes its HTTP server after pending responses finish.
+    await app.locals.io.close();
     await mongoose.disconnect();
     await local?.stop();
     process.exit();
