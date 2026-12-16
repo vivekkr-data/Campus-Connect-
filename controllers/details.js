@@ -12,5 +12,12 @@ module.exports = async function details(req, res) {
     const sum = post.ratings.reduce((total, entry) => total + entry.score, 0);
     rating = (sum / post.ratings.length).toFixed(1) + " / 5";
   }
-  res.render("post/show", { contact, members, rating });
+  res.render("post/show", {
+    contact,
+    members,
+    rating,
+    expired:
+      post.kind === "Events" &&
+      (post.deadline || post.date) < require("../extrainfo/today")(),
+  });
 };

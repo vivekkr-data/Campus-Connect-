@@ -1,15 +1,13 @@
 const User = require("../models/user");
-const ExpressError = require("../extrainfo/ExpressError");
-module.exports = async (req, res, next) => {
+const { check } = require("../extrainfo/validation");
+const { issue, allowed } = require("./verification");
+module.exports = async (req, res) => {
   const { name, email, password } = req.body;
-  if (await User.exists({ email }))
-    throw new ExpressError(400, "Email already registered");
-  const newUser = new User({ name, email });
-  const registeredUser = await User.register(newUser, password);
-  // Signup ke baad dobara login karne ki zarurat nahi hai.
-  req.login(registeredUser, (err) => {
-    if (err) return next(err);
-    req.flash("success", "Welcome to CampusConnect!");
-    res.redirect(res.locals.redirectUrl || "/posts");
-  });
+  check(allowed(email), "Use your institute email address.");
+  check(!(await User.exists({ email })), "Email already registered");
+  // OTP verify hone tak password ka sirf hash aur salt encrypted session mein rakhenge.
+  const pending = new User({ email, name });
+  await pending.setPassword(password);
+  await issue(req, { email, name, hash: pending.hash, salt: pending.salt });
+  res.redirect("/verify");
 };

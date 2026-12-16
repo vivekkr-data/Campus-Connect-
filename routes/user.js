@@ -34,4 +34,13 @@ router
     require("../controllers/login"),
   );
 router.post("/logout", require("../controllers/logout"));
+const verification = require("../controllers/verification");
+for (const page of ["forgot", "verify", "reset"]) {
+  router.get("/" + page, (req, res) => res.render("user/code", { page }));
+  router.post(
+    "/" + page,
+    limit,
+    wrapAsync(page === "forgot" ? verification.forgot : verification.verify),
+  );
+}
 module.exports = router;

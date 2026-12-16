@@ -25,6 +25,23 @@ app.get("/health", (req, res) => {
   const ready = mongoose.connection.readyState === 1;
   res.status(ready ? 200 : 503).json({ ready });
 });
+app.use(
+  "/icons",
+  express.static(path.join(__dirname, "node_modules/bootstrap-icons/font")),
+);
+app.use(
+  "/grid",
+  express.static(path.join(__dirname, "node_modules/bootstrap/dist/css")),
+);
+app.use(
+  "/fonts",
+  express.static(
+    path.join(
+      __dirname,
+      "node_modules/@fontsource-variable/plus-jakarta-sans/files",
+    ),
+  ),
+);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 // HTML form se PUT aur DELETE request bhejne ke liye.
@@ -72,7 +89,8 @@ async function main(db_url) {
       secure: production,
     },
   };
-  app.use(session(sessionOptions));
+  app.locals.session = session(sessionOptions);
+  app.use(app.locals.session);
   app.use(flash());
 
   // Passport session ki help se user ko baar baar login nahi karna padega.
@@ -81,10 +99,20 @@ async function main(db_url) {
   passport.use(
     new LocalStrategy({ usernameField: "email" }, User.authenticate()),
   );
-  // Login par email session me save hota hai. Agli request par user fetch hota hai.
-  passport.serializeUser(User.serializeUser());
-  passport.deserializeUser(User.deserializeUser());
-
+  // Password reset ke baad version badal jaata hai aur purane sessions expire ho jaate hain.
+  passport.serializeUser((user, done) =>
+    done(null, { id: user.id, version: user.version }),
+  );
+  passport.deserializeUser(async (key, done) => {
+    try {
+      const user = key.id ? await User.findById(key.id) : null;
+      done(null, user?.verified && user.version === key.version ? user : false);
+    } catch (err) {
+      done(err);
+    }
+  });
+  app.locals.localDemo =
+    !!app.locals.demo && !process.env.SMTP_URL && !process.env.RESEND_API_KEY;
   // res.locals se har EJS file ko logged-in user aur flash messages milenge.
   app.use((req, res, next) => {
     res.locals.success = req.flash("success");
@@ -92,6 +120,7 @@ async function main(db_url) {
     res.locals.curruser = req.user;
     res.locals.uid = req.user?.id;
     res.locals.kinds = require("./extrainfo/categories");
+    res.locals.options = require("./extrainfo/options");
     if (!["GET", "HEAD"].includes(req.method)) {
       const origin = req.get("origin");
       if (
@@ -102,6 +131,7 @@ async function main(db_url) {
     }
     next();
   });
+  app.use(require("./routes/community"));
   // Ratings ka router parent post ki ID use karta hai.
   app.use("/posts/:id/ratings", ratingRouter);
   app.use("/", userRouter);
@@ -141,11 +171,19 @@ async function start() {
     local = await require("./initialise/local")();
     db_url = local.getUri("campusconnect");
   }
+  app.locals.demo = !!local;
   await main(db_url);
-  if (local) await require("./initialise/index")();
+  if (local) {
+    await require("./initialise/index")();
+    await User.updateOne(
+      { email: "demo@example.com", admin: true },
+      { $set: { verified: true } },
+    );
+  }
   const server = app.listen(port, local ? "127.0.0.1" : "0.0.0.0", () =>
     console.log("CampusConnect listening on port", port),
   );
+  require("./extrainfo/live")(app, server);
   async function stop() {
     server.close();
     await mongoose.disconnect();

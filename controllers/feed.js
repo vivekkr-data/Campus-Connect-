@@ -32,6 +32,42 @@ module.exports = async function feed(req, res) {
     );
     filter.$or = ["title", "details", "tag"].map((k) => ({ [k]: regex }));
   }
+  const filters = {};
+  const options = require("../extrainfo/options");
+  const fields = {
+    Market: ["product", "maxPrice", "available"],
+    Resources: ["material", "branch", "semester"],
+    Lost: ["location", "date"],
+    Found: ["location", "date"],
+    Events: ["upcoming", "club"],
+    Clubs: ["club"],
+  };
+  const fieldsForTab = Object.hasOwn(fields, tab) ? fields[tab] : [];
+  for (const key of fieldsForTab) {
+    if (!req.query[key]) continue;
+    const value = field(req.query[key], 80);
+    filters[key] = value;
+    if (options[key]) {
+      check(options[key].includes(value), "Unknown filter");
+      filter[key] = value;
+    }
+    if (key === "maxPrice") {
+      check(
+        Number.isFinite(Number(value)) && Number(value) >= 0,
+        "Invalid price",
+      );
+      filter.price = { $lte: Number(value) };
+    }
+    if (key === "available") filter.closed = { $ne: true };
+    if (key === "location" || key === "club")
+      filter[key === "location" ? "tag" : "club"] = new RegExp(
+        value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        "i",
+      );
+    if (key === "date") filter.date = value;
+    if (key === "upcoming")
+      filter.date = { $gte: require("../extrainfo/today")() };
+  }
   const order =
     sort === "Price" ? { price: 1, _id: 1 } : { createdAt: -1, _id: -1 };
   const total = await Post.countDocuments(filter);
@@ -56,7 +92,8 @@ module.exports = async function feed(req, res) {
   const tabs = ["All", ...kinds];
   if (curruser) tabs.push("Saved", "Mine", "Joined");
   if (curruser?.admin) tabs.push("Reports");
-  const pageUrl = "/posts?" + new URLSearchParams({ tab, q, sort }) + "&page=";
+  const pageUrl =
+    "/posts?" + new URLSearchParams({ tab, q, sort, ...filters }) + "&page=";
   res.render("post/index", {
     posts,
     q,
@@ -67,5 +104,7 @@ module.exports = async function feed(req, res) {
     page,
     pageCount,
     pageUrl,
+    filters,
+    fieldsForTab,
   });
 };

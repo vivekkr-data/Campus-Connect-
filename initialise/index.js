@@ -4,7 +4,12 @@ const Post = require("../models/post");
 module.exports = async function seed() {
   if (await User.exists({})) return;
   const demoUser = await User.register(
-    new User({ name: "Ananya Roy", email: "demo@example.com", admin: true }),
+    new User({
+      name: "Ananya Roy",
+      email: "demo@example.com",
+      admin: true,
+      verified: true,
+    }),
     "campus123",
   );
   for (const [kind, title, tag, photo, price, details] of [
@@ -58,6 +63,15 @@ module.exports = async function seed() {
     ],
   ])
     await Post.create({
+      product:
+        kind === "Market"
+          ? { books: "Books", bike: "Bicycles" }[photo] || "Electronics"
+          : undefined,
+      club: kind === "Events" ? "Music Club" : undefined,
+      deadline:
+        kind === "Events"
+          ? new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10)
+          : undefined,
       kind,
       title,
       tag,

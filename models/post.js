@@ -7,6 +7,12 @@ const postSchema = new mongoose.Schema(
     details: { type: String, required: true },
     kind: { type: String, enum: categories, required: true },
     tag: { type: String, required: true },
+    product: String,
+    material: String,
+    branch: String,
+    semester: String,
+    club: String,
+    deadline: String,
     price: { type: Number, min: 0 },
     date: String,
     owner: {

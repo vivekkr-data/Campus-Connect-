@@ -15,6 +15,18 @@ module.exports = async (req, res) => {
       new Date(date).toISOString().slice(0, 10) !== date)
   )
     throw new ExpressError(400, "Invalid date");
+  const { product, material, branch, semester, club, deadline } = req.body;
+  Object.assign(post, { product, material, branch, semester, club, deadline });
+  if (
+    kind === "Events" &&
+    (!Number.isFinite(Date.parse(deadline)) ||
+      new Date(deadline).toISOString().slice(0, 10) !== deadline ||
+      deadline > date)
+  )
+    throw new ExpressError(
+      400,
+      "Pick a valid registration deadline on or before the event.",
+    );
   if (req.file) {
     const data = req.file.buffer;
     const hex = data.toString("hex", 0, 8);
