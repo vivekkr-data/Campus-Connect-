@@ -111,8 +111,17 @@ async function main(db_url) {
       done(err);
     }
   });
-  app.locals.localDemo =
-    !!app.locals.demo && !process.env.SMTP_URL && !process.env.RESEND_API_KEY;
+  // Report missing settings without logging keys, addresses or verification codes.
+  const providers = ["BREVO_API_KEY", "RESEND_API_KEY", "SMTP_URL"];
+  for (const key of ["MAIL_FROM", ...providers]) {
+    if (process.env[key]) process.env[key] = process.env[key].trim();
+  }
+  const provider = providers.find((key) => process.env[key]);
+  app.locals.localDemo = !!app.locals.demo && !provider;
+  if (production) {
+    console.log("OTP settings", provider || "missing provider",
+      process.env.MAIL_FROM ? "sender set" : "missing MAIL_FROM");
+  }
   // res.locals se har EJS file ko logged-in user aur flash messages milenge.
   app.use((req, res, next) => {
     res.locals.success = req.flash("success");

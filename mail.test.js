@@ -24,3 +24,16 @@ test("Brevo accepts signup and reset mail before saving the challenge", async (t
   await assert.rejects(issue(req, { email }), { statusCode: 503 });
   assert.equal(req.session.challenge, undefined);
 });
+
+test("An empty sender prevents OTP delivery and challenge creation", async (t) => {
+  process.env.BREVO_API_KEY = "mock";
+  process.env.MAIL_FROM = "";
+  const req = { app: { locals: {} }, session: {} };
+  const api = t.mock.method(global, "fetch", async () => ({ ok: true }));
+  await assert.rejects(issue(req, { email: "student@example.org" }), {
+    statusCode: 503,
+    message: "Email delivery is not configured.",
+  });
+  assert.equal(api.mock.callCount(), 0);
+  assert.equal(req.session.challenge, undefined);
+});
