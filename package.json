@@ -8,7 +8,7 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "test": "node test.js",
+    "test": "node --test mail.test.js && node test.js",
     "dev": "node --watch app.js",
     "check": "node --check app.js"
   },

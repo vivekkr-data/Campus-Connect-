@@ -20,7 +20,9 @@ async function issue(req, details) {
     text: "Your CampusConnect code is " + code + ". It expires in 10 minutes.",
   };
   if (req.app.locals.testMail) req.app.locals.testMail(email, code);
-  else if (process.env.RESEND_API_KEY && process.env.MAIL_FROM) {
+  else if (process.env.BREVO_API_KEY && process.env.MAIL_FROM) {
+    await require("../extrainfo/brevo")(mail);
+  } else if (process.env.RESEND_API_KEY && process.env.MAIL_FROM) {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {

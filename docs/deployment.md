@@ -14,6 +14,15 @@ The URI belongs in Render's environment settings. Never paste a real URI into a 
 
 ## 2. Set up email and create the web service
 
+### Brevo with a verified email address
+
+1. Create a free Brevo account, complete activation and verify your sender under Settings → Senders. Check transactional sending is enabled. Free mailbox addresses may be rewritten by Brevo and delivery depends on the receiving institute.
+2. Under SMTP & API → API Keys, generate a dedicated CampusConnect API key. Keep it private.
+3. In Render → Environment, set BREVO_API_KEY and set MAIL_FROM to the verified address alone. Leave RESEND_API_KEY empty. Select Save and deploy. Brevo takes priority when both keys are set.
+4. Sign up with your own allowed college email, check spam and enter the code in the same browser within ten minutes. Then test Forgot password. Check Brevo transactional logs for blocked or bounced messages. Monitor the daily free quota.
+
+### Resend or SMTP
+
 Verify a sending domain in Resend. Set MAIL_FROM to a sender address on that domain and RESEND_API_KEY to an API key with sending permission. The Blueprint prompts for these values and ATLASDB_URL. The HTTPS mail API works without outbound SMTP ports. For manual deployments you can instead set MAIL_FROM and an authenticated SMTP_URL where the host allows SMTP. Never put live credentials in render.yaml. Without a delivery provider signup and password recovery cannot send codes.
 
 Set COLLEGE_DOMAINS to the approved student email domains. The default is nits.ac.in. Use HTTPS and allow WebSocket upgrades on /socket.io/ for private chat.

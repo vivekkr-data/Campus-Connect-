@@ -25,7 +25,7 @@ Open [localhost:8080/posts](http://localhost:8080/posts). The local database per
 
 Use an address ending in `@nits.ac.in` by default. For a local-only demo, use a fictional address such as `student123@nits.ac.in`. With no external database or mail service configured, read the six-digit code from the **server terminal**. Enter it in the same browser session within ten minutes. This simulates delivery for development. The account is created only after confirmation.
 
-For live email, configure `MAIL_FROM` and either `RESEND_API_KEY` or `SMTP_URL`. The terminal fallback is disabled with Atlas and in production. Verify the actual college email suffix before launch. Set `COLLEGE_DOMAINS` to a comma-separated list of approved domains. Subdomains must be listed separately.
+For live email, configure `MAIL_FROM` and one of `BREVO_API_KEY`, `RESEND_API_KEY` or `SMTP_URL`. See the [sender setup](docs/deployment.md). The terminal fallback is disabled with Atlas and in production. Verify the actual college email suffix before launch. Set `COLLEGE_DOMAINS` to a comma-separated list of approved domains. Subdomains must be listed separately.
 
 Forgot password uses a fresh code. A successful reset invalidates earlier sessions. Users upgrading from a build without verification should use Forgot password with an allowed college address. The local sample admin uses the demo credentials above.
 
