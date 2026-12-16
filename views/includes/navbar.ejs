@@ -1,23 +1,23 @@
 <header>
-<nav>
-<a class="logo" href="/">
-<svg width="34" height="34" viewBox="0 0 36 36">
-<rect width="36" height="36" rx="11" fill="#5146dc"/>
-<path d="M5 15l13-7 13 7-13 7zM10 19v6q8 6 16 0v-6M30 15v10" stroke="white" stroke-width="2" fill="none"/>
-</svg>Campus<span>Connect</span>
-</a>
-<% if(curruser){ %>
-<a href="/posts?tab=Mine">
-<%=curruser.name%>
-</a>
-<form action="/logout" method="post">
-<button class="light">Log out</button>
-</form>
-<% }else{ %>
-<a href="/login">Log in</a>
-<% } %>
-<a class="btn" href="<%=curruser?'/posts/new':'/signup'%>">
-<%=curruser?'+ New post':'Join campus'%>
-</a>
-</nav>
+  <nav>
+    <a class="logo" href="/">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect width="36" height="36" rx="11" fill="#5146dc"/>
+        <path d="M5 15l13-7 13 7-13 7zM10 19v6q8 6 16 0v-6M30 15v10" stroke="white" stroke-width="2" fill="none"/>
+      </svg>Campus<span>Connect</span>
+    </a>
+    <% if(curruser){ %>
+      <a href="/posts?tab=Mine">
+        <%=curruser.name%>
+      </a>
+      <form action="/logout" method="post">
+        <button class="light">Log out</button>
+      </form>
+    <% }else{ %>
+      <a href="/login">Log in</a>
+    <% } %>
+    <a class="btn" href="<%=curruser?'/posts/new':'/signup'%>">
+      <%=curruser?'+ New post':'Join campus'%>
+    </a>
+  </nav>
 </header>

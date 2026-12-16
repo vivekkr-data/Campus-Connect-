@@ -1,0 +1,63 @@
+<% layout("layouts/boilerplate") %>
+<section class="hero">
+  <b>● &nbsp; NIT SILCHAR</b>
+  <h1>Campus board</h1>
+  <p>Buy and sell, find lost items, share notes and discover events.</p>
+  <form class="search">
+    <input type="hidden" name="sort" value="<%=sort%>">
+    <input type="hidden" name="tab" value="<%=tab%>">
+    <input name="q" maxlength="80" value="<%=q%>" placeholder="Search posts, places or subjects" aria-label="Search">
+    <button>Search</button>
+  </form>
+</section>
+<div class="tabs">
+  <% for(const t of tabs){ %>
+    <a class="<%=tab===t?'active':''%>" href="/posts?tab=<%=t%>">
+      <%=t==='All'?'All posts':t%>
+    </a>
+  <% } %>
+</div>
+<div class="row">
+  <h2>
+    <%=q?'Search results':tab==='All'?'Latest posts':tab%> <small><%=total%></small>
+  </h2>
+  <% if(tab==='Market'){ %>
+    <a href="/posts?tab=Market&q=<%=encodeURIComponent(q)%>&sort=<%=sort==='Price'?'Newest':'Price'%>"><%=sort==='Price'?'Newest first':'Lowest price first'%> ↓</a>
+  <% } %>
+</div>
+<div class="grid">
+  <% for(const item of posts){ %>
+    <a class="card" href="/posts/<%=item.id%>">
+      <div class="pic">
+        <% if(item.photo||(curruser&&item.mime?.startsWith('image'))){ %>
+          <img alt="" src="<%=item.photo||'/posts/'+item.id+'/file'%>">
+        <% }else{ %>
+          <strong><%=item.kind==='Resources'?'PDF':item.kind%></strong>
+        <% } %>
+        <b class="<%=item.kind%>">
+          <%=item.closed?'Closed':item.kind%>
+        </b>
+      </div>
+      <article>
+        <h3><%=item.title%></h3>
+        <p><%=item.tag%></p>
+        <div class="row">
+          <strong><%=item.kind==='Market'?'₹'+item.price.toLocaleString('en-IN'):item.date||'Study material'%></strong>
+          <small><%=item.author%></small>
+        </div>
+      </article>
+    </a>
+  <% } %>
+</div>
+<% if(!posts.length){ %>
+  <p>No posts here yet. <a href="/posts/new">Create a post →</a></p>
+<% } %>
+
+
+<% if (pageCount > 1) { %>
+  <div class="row pagination">
+    <% if (page > 1) { %><a href="<%=pageUrl%><%=page-1%>">← Previous</a><% } %>
+    <span>Page <%=page%> of <%=pageCount%></span>
+    <% if (page < pageCount) { %><a href="<%=pageUrl%><%=page+1%>">Next →</a><% } %>
+  </div>
+<% } %>

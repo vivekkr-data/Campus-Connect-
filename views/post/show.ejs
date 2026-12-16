@@ -1,0 +1,64 @@
+<% layout("layouts/boilerplate") %>
+<section class="panel">
+  <a href="/posts">← Campus board</a>
+  <% const path='/posts/'+post.id, joined=post.members.includes(uid) %>
+  <h2><%=post.title%></h2>
+  <% if(post.photo||post.mime?.startsWith('image')){ %>
+    <img alt="Post photo" src="<%=post.photo||path+'/file'%>">
+  <% } %>
+  <h3><%=post.kind%> · <%=post.tag%> <% if (post.kind === 'Market') { %> · ₹<%=post.price%><% } else if (post.date) { %> · <%=post.date%><% } %> <%=post.closed?'(Closed)':''%></h3>
+  <p class="copy"><%=post.details%></p>
+  <p>
+    <%=post.author%> · <a href="mailto:<%=contact%>"><%=contact%></a>
+  </p>
+  <% if(post.kind==='Resources'){ %>
+    <a href="<%=path%>/file">Download PDF ↓</a>
+    <p><%=rating%></p>
+    <% if(!isOwner){ %>
+      <form method="post" action="<%=path%>/ratings">
+        <select name="score" aria-label="Rating">
+          <% for(let i=5;i;i--){ %>
+            <option value="<%=i%>"><%=i%> stars</option>
+          <% } %>
+        </select>
+        <button>Rate</button>
+      </form>
+    <% } %>
+  <% } %>
+  <div class="actions">
+    <% if(isOwner){ %>
+      <a class="btn" href="<%=path%>/edit">Edit</a>
+    <% } %>
+
+    <% if(!isOwner && !post.closed && ['Lost','Found','Events'].includes(post.kind)){ %>
+      <form method="post" action="<%=path%>/members">
+        <button><%=joined?'Withdraw':post.kind==='Events'?'Register':'Submit claim'%></button>
+      </form>
+    <% } %>
+    <form method="post" action="<%=path%>/saved">
+      <button><%=post.saved.includes(uid)?'Unsave':'Save'%></button>
+    </form>
+    <% if(isOwner){ %>
+      <form method="post" action="<%=path%>/close">
+        <button><%=post.closed?'Reopen':post.kind==='Market'?'Mark sold':'Close'%></button>
+      </form>
+    <% }else{ %>
+      <form method="post" action="<%=path%>/reports">
+        <button><%=post.reports.includes(uid)?'Undo report':'Report'%></button>
+      </form>
+    <% } %>
+    <% if(curruser.admin && post.reports.length){ %>
+      <form method="post" action="<%=path%>/dismiss">
+        <button>Dismiss reports</button>
+      </form>
+    <% } %>
+    <% if(isOwner || curruser.admin){ %>
+      <form method="post" action="<%=path%>?_method=DELETE">
+        <button class="delete">Delete</button>
+      </form>
+    <% } %>
+  </div>
+  <% for(const m of members){ %>
+    <p><%=post.kind==='Events'?'Registered':'Claim'%> · <%=m.name%> · <%=m.email%></p>
+  <% } %>
+</section>

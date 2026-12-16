@@ -1,0 +1,28 @@
+<% layout("layouts/boilerplate") %>
+<section class="panel">
+  <a href="/posts">← Campus board</a>
+  <h2><%=post.isNew?'New post':'Edit post'%></h2>
+  <form method="post" enctype="multipart/form-data" action="<%=post.isNew?'/posts':'/posts/'+post.id+'?_method=PUT'%>">
+    <label>Category
+      <select name="kind">
+        <% for(const k of post.isNew?kinds:[post.kind]){ %>
+          <option><%=k%></option>
+        <% } %>
+      </select>
+    </label>
+    <label>Title<input name="title" maxlength="85" required value="<%=post.title%>">
+    </label>
+    <label id="tag">Location or subject<input name="tag" required maxlength="80" value="<%=post.tag%>">
+    </label>
+    <label>Details<textarea name="details" required maxlength="2000"><%=post.details%></textarea>
+    </label>
+    <label>Price in ₹<input name="price" type="number" min="0" max="9999999" value="<%=post.price%>">
+    </label>
+    <label>Date<input name="date" type="date" value="<%=post.date%>">
+    </label>
+    <label>Photo (JPG/PNG) or resource (PDF), up to 5 MB<input name="file" type="file" data-new="<%=post.isNew%>">
+    </label>
+    <button>Save post</button>
+  </form>
+
+</section>
