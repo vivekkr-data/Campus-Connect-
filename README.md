@@ -1,5 +1,7 @@
 # CampusConnect
 
+**[Open CampusConnect ↗](https://campus-connect-fyrd.onrender.com/)**
+
 A campus noticeboard for NIT Silchar students. List a bicycle for sale, claim a lost backpack, share class notes or register for an event from one searchable feed. This is an independent student project.
 
 ![CampusConnect board showing marketplace listings and campus events](docs/campus-board.jpg)
