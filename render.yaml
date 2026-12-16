@@ -17,3 +17,9 @@ services:
         generateValue: true
       - key: ATLASDB_URL
         sync: false
+      - key: COLLEGE_DOMAINS
+        value: nits.ac.in
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false

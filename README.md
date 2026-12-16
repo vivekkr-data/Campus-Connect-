@@ -19,21 +19,33 @@ Open [localhost:8080/posts](http://localhost:8080/posts). The local database per
 
 **Try a two-account demo.** Sign in as `demo@example.com` with password `campus123` to manage the sample posts. In a private window, create a student account and register for the open mic. Return to the organiser's window and refresh the event to see the registration. These credentials exist only in the seeded local demo.
 
+## Verify a student account
+
+Use an address ending in `@nits.ac.in` by default. For a local-only demo, use a fictional address such as `student123@nits.ac.in`. With no external database or mail service configured, read the six-digit code from the **server terminal**. Enter it in the same browser session within ten minutes. This simulates delivery for development. The account is created only after confirmation.
+
+For live email, configure `MAIL_FROM` and either `RESEND_API_KEY` or `SMTP_URL`. The terminal fallback is disabled with Atlas and in production. Verify the actual college email suffix before launch. Set `COLLEGE_DOMAINS` to a comma-separated list of approved domains. Subdomains must be listed separately.
+
+Forgot password uses a fresh code. A successful reset invalidates earlier sessions. Users upgrading from a build without verification should use Forgot password with an allowed college address. The local sample admin uses the demo credentials above.
+
 ## Features
 
 | Section | Student workflow |
 | --- | --- |
-| Market | List an item with a photo, sort by price, save a post and mark a sale complete |
-| Lost and found | Record a location and date, submit or withdraw a claim and contact the author |
-| Resources | Upload a PDF, search by subject or semester and update a rating from 1 to 5 |
-| Events | Register, withdraw and view registrations as the organiser |
+| Market | List an item with a photo, sort by price, add a post to the wishlist and mark a sale complete |
+| Lost and found | Filter reports by location and exact date, submit or withdraw a claim and contact the author |
+| Resources | Upload a PDF, filter notes and previous papers by branch or semester and update a rating from 1 to 5 |
+| Events and clubs | Publish announcements, filter upcoming events by club and register until the end of the deadline date in India |
+| Profiles | Edit the display name, branch, year and bio. Browse a student's posts |
+| Messages | Open a post and message the author. The latest 100 messages appear in each conversation |
+| Notifications | Get live updates on messages, claims, registrations, reports and closed or reopened posts |
+| Appearance | Switch between light and dark themes on desktop and mobile |
 | Moderation | Report a post for review. Admins can dismiss reports or remove posts |
 
-Search checks titles, descriptions and location or subject tags. Each page shows up to 12 results. Post previews are public. Sign in to see details and contact the author.
+Open the **Admin** tab with the local admin account to inspect flagged posts, dismiss reports or remove content. Search checks titles, descriptions and location or subject tags. Each page shows up to 12 results. Post previews are public. Sign in to see details and contact the author.
 
 ## Requirements and configuration
 
-Express 5 renders EJS pages with EJS Mate. Mongoose handles MongoDB documents, Passport handles email and password login, and connect-mongo stores encrypted session data. Joi validates submissions. Multer accepts one file up to 5 MB. [package.json](package.json) lists the dependencies and [package-lock.json](package-lock.json) pins the versions.
+Bootstrap utilities, Bootstrap Icons and Plus Jakarta Sans are served locally from npm. Socket.IO delivers update signals to authenticated clients, while Express retrieves conversation data for the signed-in account. Express 5 renders EJS pages with EJS Mate. Mongoose handles MongoDB documents, Passport handles email and password login, and connect-mongo stores encrypted session data. Joi validates submissions. Multer accepts one file up to 5 MB. [package.json](package.json) lists the dependencies and [package-lock.json](package-lock.json) pins the versions.
 
 For external services, copy `.env.example` to `.env` and fill in the settings you need.
 
@@ -73,6 +85,19 @@ HTML forms use `_method` for PUT and DELETE. Mutating requests require a same-or
 
 Follow the [Render and MongoDB Atlas guide](docs/deployment.md). The [Render Blueprint](render.yaml) configures one web service.
 
-Use fictional data for demos. Signup does not verify email ownership or campus affiliation. Signed-in accounts can see author emails. Organisers, post owners and admins can see emails associated with relevant registrations or claims. Before inviting real students, add email verification, account recovery, file scanning and a data retention policy.
+Use fictional data for demos. College email verification confirms inbox access. It does not independently prove enrolment. Club names are self-reported. Signed-in accounts can see author emails. Organisers, post owners and admins can see emails associated with relevant registrations or claims. Before inviting real students, review campus policies, add file scanning and set a data retention policy.
 
 Sample photographs are from [Unsplash](docs/photos.md).
+
+
+## Code walkthrough
+
+| Start here | Follow the request |
+| --- | --- |
+| Signup and reset | `routes/user.js` → `controllers/signup.js` and `controllers/verification.js` → `models/user.js` |
+| Posts | `routes/post.js` → `middleware.js` and `schema.js` → `controllers/savePost.js` |
+| Search | `views/post/index.ejs` → `controllers/feed.js` → `models/post.js` |
+| Chat and notifications | `routes/community.js` → `controllers/community.js` → `extrainfo/live.js` → `public/live.js` |
+| Ratings | `routes/rating.js` → `controllers/rateResource.js` |
+
+The marketplace connects students directly. Users arrange payment and handover themselves. Messages are stored in MongoDB and are not end-to-end encrypted. Notifications are in-app only. Run a single web instance unless you add a shared Socket.IO adapter.

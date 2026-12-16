@@ -12,7 +12,13 @@ mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/campusconnect?retryWrites=true&w
 
 The URI belongs in Render's environment settings. Never paste a real URI into a tracked file, issue or screenshot.
 
-## 2. Create the web service
+## 2. Set up email and create the web service
+
+Verify a sending domain in Resend. Set MAIL_FROM to a sender address on that domain and RESEND_API_KEY to an API key with sending permission. The Blueprint prompts for these values and ATLASDB_URL. The HTTPS mail API works without outbound SMTP ports. For manual deployments you can instead set MAIL_FROM and an authenticated SMTP_URL where the host allows SMTP. Never put live credentials in render.yaml. Without a delivery provider signup and password recovery cannot send codes.
+
+Set COLLEGE_DOMAINS to the approved student email domains. The default is nits.ac.in. Use HTTPS and allow WebSocket upgrades on /socket.io/ for private chat.
+
+
 
 In [Render](https://dashboard.render.com/), choose New → Blueprint, connect this repository and select `main`. Review the plan before applying. The included `render.yaml` requests a free Node web service, generates SECRET and prompts for ATLASDB_URL. Enter the Atlas URI.
 
@@ -33,7 +39,7 @@ Set CLOUD_NAME, CLOUD_API_KEY and CLOUD_API_SECRET together in Render and redepl
 ## 4. Verify the deployment
 
 - Open `/health` and look for `{"ready":true}`.
-- Open `/posts`. External databases start empty. Sign up and create a sample listing.
+- Open `/posts`. External databases start empty. Sign up, verify the code from your college inbox and create a sample listing.
 - Sign in from another browser, save the listing and confirm that only its owner can edit it.
 - Restart the service and check that the listing persists.
 
