@@ -194,6 +194,9 @@ async function start() {
     console.log("CampusConnect listening on port", port),
   );
   require("./extrainfo/live")(app, server);
+  if (production && process.env.BREVO_API_KEY) {
+    void require("./extrainfo/brevo").checkAccess();
+  }
   async function stop() {
     // Socket.IO closes its HTTP server after pending responses finish.
     await app.locals.io.close();
