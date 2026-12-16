@@ -10,6 +10,14 @@
         <% } %>
       </select>
     </label>
+    <% for(const key of Object.keys(options)){ %>
+    <label data-kinds="<%=key==='product'?'Market':'Resources'%>"><%=key[0].toUpperCase()+key.slice(1)%>
+      <select name="<%=key%>"><% for(const value of options[key]){ %>
+      <option <%=value===post[key]?'selected':''%>><%=value%></option><% } %></select>
+    </label>
+    <% } %>
+    <label data-kinds="Events Clubs">Club / organiser<input name="club" maxlength="70" value="<%=post.club%>"></label>
+    <label data-kinds="Events">Registration deadline (end of day IST)<input type="date" name="deadline" value="<%=post.deadline%>"></label>
     <label>Title<input name="title" maxlength="85" required value="<%=post.title%>">
     </label>
     <label id="tag">Location or subject<input name="tag" required maxlength="80" value="<%=post.tag%>">

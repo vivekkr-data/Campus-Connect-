@@ -1,0 +1,6 @@
+<% layout("layouts/boilerplate") %>
+<section class="panel"><h2>Admin dashboard</h2>
+<p><%=students%> accounts · <%=total%> posts · <%=reports.length%> flagged</p>
+<h3>Moderation queue</h3>
+<% for(const item of reports){ %><a class="entry" href="/posts/<%=item.id%>"><%=item.title%> · <%=item.author%> · <%=item.reports.length%> reports →</a><% } %>
+<% if(!reports.length){ %><p>No pending reports.</p><% } %></section>

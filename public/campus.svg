@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320">
+<defs>
+<pattern id="w" width="24" height="33" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="15" height="23" fill="#6d79b9"/><path stroke="#cfd9f7" d="M10 4v23M3 13h15"/></pattern>
+<g id="tree"><path d="M0 0Q-52 4 -31-45Q-19-115 1-101Q24-99 32-49Q55 3 0 0" fill="#51bfab"/><path stroke="#156477" stroke-width="4" fill="none" d="M1 28v-105M1-33l-17-18M1-15l18-22"/></g>
+<g id="wing"><path fill="#acbcef" d="M0 134h191v146H0z"/><path fill="url(#w)" d="M0 145h191v120H0z"/><path stroke="#fff0d2" stroke-width="7" d="M0 134h191M0 196h191M0 230h191M0 166h191"/></g>
+</defs>
+<circle cx="336" cy="182" r="144" fill="#ffc879"/>
+<path d="M0 248Q80 70 220 194Q410 65 560 137V320H0" fill="#958bf0"/>
+<path stroke="#fff" stroke-width="3" fill="none" d="M102 78q12-3 19 8q4-13 19-15M150 58q10-1 14 6q5-10 15-10M438 54q11-3 18 7q6-12 20-10"/>
+<use href="#wing" x="63"/><use href="#wing" x="355"/>
+<path fill="#fff2d7" d="M213 101h175v174H213z"/>
+<path fill="#dddafa" d="M226 94h149v13H226zM246 80h111v14H246z"/>
+<path stroke="#574a96" stroke-width="3" d="M301 80V16"/>
+<path fill="#ff9145" d="M302 16h43v9h-43z"/><path fill="white" d="M302 25h43v9h-43z"/><circle cx="323" cy="29.5" r="3" fill="#34469b"/><path fill="#287950" d="M302 34h43v9h-43z"/>
+<path fill="#737ac5" d="M231 142h140v126H231z"/>
+<path fill="#333477" d="M276 265v-56a25 25 0 0 1 50 0v56z"/>
+<path stroke="#fff2d7" stroke-width="12" d="M245 142v126m25 0V142m61 0v126m25 0V142"/>
+<text x="301" y="130" font-family="sans-serif" font-weight="bold" font-size="16" letter-spacing="2" fill="#343575" text-anchor="middle">NIT SILCHAR</text>
+<path fill="#b6c6f4" d="M201 265h198v8H201zM192 274h216v8H192z"/>
+<use href="#tree" x="75" y="251"/><use href="#tree" x="496" y="251"/><use href="#tree" transform="translate(152 261) scale(.72)"/><use href="#tree" transform="translate(422 256) scale(.7)"/>
+<path fill="#267a80" d="M0 320Q38 237 184 274L264 278L217 320M560 320V242Q445 239 402 278L342 278L392 320"/>
+<path fill="#f6d6b2" d="M264 278h78l50 42H217"/>
+<path fill="#253974" d="M0 320Q74 266 233 306L217 320M560 320V270Q443 259 381 311L392 320"/>
+</svg>

@@ -3,7 +3,7 @@
   <b>● &nbsp; NIT SILCHAR</b>
   <h1>Campus board</h1>
   <p>Buy and sell, find lost items, share notes and discover events.</p>
-  <form class="search">
+  <form id="search" class="search">
     <input type="hidden" name="sort" value="<%=sort%>">
     <input type="hidden" name="tab" value="<%=tab%>">
     <input name="q" maxlength="80" value="<%=q%>" placeholder="Search posts, places or subjects" aria-label="Search">
@@ -13,16 +13,30 @@
 <div class="tabs">
   <% for(const t of tabs){ %>
     <a class="<%=tab===t?'active':''%>" href="/posts?tab=<%=t%>">
-      <%=t==='All'?'All posts':t%>
+      <%=t==='All'?'All posts':t==='Saved'?'Wishlist':t%>
     </a>
   <% } %>
 </div>
+<% if(fieldsForTab.length){ %>
+<div class="filters">
+<% for(const key of fieldsForTab){ const label=({maxPrice:'Max price ₹',available:'Available only',upcoming:'Upcoming only'})[key]||key %>
+<% if(options[key]){ %>
+<select form="search" name="<%=key%>" aria-label="<%=label%>"><option value="">Any <%=key%></option>
+<% for(const val of options[key]){ %><option <%=filters[key]===val?'selected':''%>><%=val%></option><% } %>
+</select>
+<% }else if(['available','upcoming'].includes(key)){ %>
+<label><input form="search" type="checkbox" name="<%=key%>" <%=filters[key]?'checked':''%>> <%=label%></label>
+<% }else{ %>
+<input form="search" name="<%=key%>" value="<%=filters[key]%>" aria-label="<%=label%>" placeholder="<%=label%>" type="<%=key==='date'?'date':key==='maxPrice'?'number':'text'%>">
+<% }} %>
+<button form="search">Apply</button><a href="/posts?tab=<%=tab%>">Clear</a></div>
+<% } %>
 <div class="row">
   <h2>
     <%=q?'Search results':tab==='All'?'Latest posts':tab%> <small><%=total%></small>
   </h2>
   <% if(tab==='Market'){ %>
-    <a href="/posts?tab=Market&q=<%=encodeURIComponent(q)%>&sort=<%=sort==='Price'?'Newest':'Price'%>"><%=sort==='Price'?'Newest first':'Lowest price first'%> ↓</a>
+    <a href="<%=pageUrl.replace('sort='+sort,'sort='+(sort==='Price'?'Newest':'Price'))%>1"><%=sort==='Price'?'Newest first':'Lowest price first'%> ↓</a>
   <% } %>
 </div>
 <div class="grid">
@@ -35,14 +49,14 @@
           <strong><%=item.kind==='Resources'?'PDF':item.kind%></strong>
         <% } %>
         <b class="<%=item.kind%>">
-          <%=item.closed?'Closed':item.kind%>
+          <%=item.closed?(item.kind==='Market'?'Sold':'Closed'):item.kind%>
         </b>
       </div>
       <article>
         <h3><%=item.title%></h3>
         <p><%=item.tag%></p>
         <div class="row">
-          <strong><%=item.kind==='Market'?'₹'+item.price.toLocaleString('en-IN'):item.date||'Study material'%></strong>
+          <strong><%=item.kind==='Market'?'₹'+item.price.toLocaleString('en-IN'):item.date||item.material||item.club||'Study material'%></strong>
           <small><%=item.author%></small>
         </div>
       </article>

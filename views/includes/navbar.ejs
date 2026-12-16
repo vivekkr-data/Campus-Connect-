@@ -7,7 +7,10 @@
       </svg>Campus<span>Connect</span>
     </a>
     <% if(curruser){ %>
-      <a href="/posts?tab=Mine">
+      <a href="/messages" aria-label="Messages" title="Messages"><i class="bi bi-chat-left-text"></i></a>
+      <a href="/alerts" title="Notifications" aria-label="Notifications"><i class="bi bi-bell"></i><small id="count"></small></a>
+      <% if(curruser.admin){ %><a href="/admin">Admin</a><% } %>
+      <a href="/profile">
         <%=curruser.name%>
       </a>
       <form action="/logout" method="post">
@@ -16,6 +19,7 @@
     <% }else{ %>
       <a href="/login">Log in</a>
     <% } %>
+    <button class="light" id="theme" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
     <a class="btn" href="<%=curruser?'/posts/new':'/signup'%>">
       <%=curruser?'+ New post':'Join campus'%>
     </a>

@@ -7,9 +7,12 @@
     <img alt="Post photo" src="<%=post.photo||path+'/file'%>">
   <% } %>
   <h3><%=post.kind%> · <%=post.tag%> <% if (post.kind === 'Market') { %> · ₹<%=post.price%><% } else if (post.date) { %> · <%=post.date%><% } %> <%=post.closed?'(Closed)':''%></h3>
+  <p><%=[post.product,post.club,post.material,post.branch,post.semester && "Semester "+post.semester].filter(Boolean).join(" · ")%></p>
+  <% if(post.kind==="Events"){ %><p>Register by <%=post.deadline||post.date%> · 11:59 PM IST <%=expired?"· Registration ended":""%></p><% } %>
+  <% if(!isOwner){ %><a class="btn" href="/messages/<%=post.owner%>">Message <%=post.author%></a><% } %>
   <p class="copy"><%=post.details%></p>
   <p>
-    <%=post.author%> · <a href="mailto:<%=contact%>"><%=contact%></a>
+    <a href="/profile/<%=post.owner%>"><%=post.author%></a> · <a href="mailto:<%=contact%>"><%=contact%></a>
   </p>
   <% if(post.kind==='Resources'){ %>
     <a href="<%=path%>/file">Download PDF ↓</a>
@@ -30,13 +33,13 @@
       <a class="btn" href="<%=path%>/edit">Edit</a>
     <% } %>
 
-    <% if(!isOwner && !post.closed && ['Lost','Found','Events'].includes(post.kind)){ %>
+    <% if(!isOwner && (!expired || joined) && !post.closed && ['Lost','Found','Events'].includes(post.kind)){ %>
       <form method="post" action="<%=path%>/members">
         <button><%=joined?'Withdraw':post.kind==='Events'?'Register':'Submit claim'%></button>
       </form>
     <% } %>
     <form method="post" action="<%=path%>/saved">
-      <button><%=post.saved.includes(uid)?'Unsave':'Save'%></button>
+      <button><%=post.saved.includes(uid)?'Remove from wishlist':'Add to wishlist'%></button>
     </form>
     <% if(isOwner){ %>
       <form method="post" action="<%=path%>/close">

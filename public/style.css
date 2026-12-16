@@ -296,3 +296,178 @@ textarea {
   flex-shrink: 0;
   white-space: nowrap;
 }
+@font-face {
+  font-family: Jakarta;
+  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+body,
+button,
+.btn,
+.tabs a {
+  font-family: Jakarta, system-ui, sans-serif;
+}
+.hero {
+  background:
+    url("/campus.svg") no-repeat right bottom / 46% auto,
+    linear-gradient(105deg, #22205e 0%, #4e43c6 62%, #776dec);
+  overflow: hidden;
+}
+.hero p,
+.search {
+  max-width: 54%;
+}
+.hero h1 {
+  margin-bottom: 6px;
+}
+.bi {
+  font-size: 18px;
+}
+#count:not(:empty) {
+  background: #ce3364;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 15px;
+  font-size: 11px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.filters input,
+.filters select {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px;
+}
+.entry {
+  display: block;
+  border-top: 1px solid #a8a8bb55;
+  padding: 16px 0;
+}
+.panel h3 {
+  margin: 22px 0 12px;
+}
+#history {
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  overflow: auto;
+  gap: 8px;
+}
+.bubble {
+  border-radius: 14px 14px 14px 2px;
+  padding: 10px 16px;
+  max-width: 85%;
+  align-self: flex-start;
+  background: #8688a528;
+}
+.mine {
+  background: #5146dc;
+  color: white;
+  align-self: flex-end;
+  border-radius: 14px 14px 2px;
+}
+#chat {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+#chat input {
+  margin: 0;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+[data-theme="dark"] body {
+  background: #101123;
+  color: #f3f2ff;
+}
+[data-theme="dark"]
+  :is(
+    .card,
+    header,
+    .panel,
+    .tabs a,
+    .light,
+    input,
+    textarea,
+    select,
+    .search
+  ) {
+  background: #1c2038;
+  color: #eeeefa !important;
+  border-color: #393d58;
+}
+[data-theme="dark"] :is(p, small, .hero p) {
+  color: #c7cce4;
+}
+[data-theme="dark"] :is(strong, .panel a, .logo span, .pagination a) {
+  color: #bcb7ff;
+}
+[data-theme="dark"] .tabs .active {
+  background: #5146dc;
+}
+[data-theme="dark"] .pic {
+  background: #31345e;
+}
+[data-theme="dark"] .pic b {
+  background: #21213e;
+  color: white;
+}
+[data-theme="dark"] :is(.failure, .success) {
+  color: #162039;
+}
+@media (max-width: 800px) {
+  .hero {
+    background-size:
+      40% auto,
+      cover;
+  }
+  .hero p {
+    max-width: 62%;
+  }
+  .search {
+    max-width: 57%;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .logo {
+    width: 100%;
+  }
+}
+@media (max-width: 580px) {
+  .hero {
+    background-size:
+      150px auto,
+      cover;
+    padding-bottom: 88px;
+  }
+  .hero p,
+  .search {
+    max-width: 100%;
+  }
+  .hero p {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    gap: 6px;
+  }
+  .filters input:not([type="checkbox"]),
+  .filters select {
+    width: 100%;
+  }
+  nav {
+    gap: 12px;
+  }
+  .panel h2 {
+    font-size: 22px;
+  }
+}

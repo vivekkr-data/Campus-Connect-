@@ -1,0 +1,19 @@
+<% layout("layouts/boilerplate") %>
+<section class="panel">
+<h2><%=student.name%></h2>
+<p><%=student.admin?'Administrator':'Student'%> · NIT Silchar</p>
+<% if(student.id===uid){ %>
+<form method="post" action="/profile">
+<label>Name<input name="name" value="<%=student.name%>" required maxlength="40"></label>
+<label>Branch<input name="branch" value="<%=student.branch%>" maxlength="60"></label>
+<label>Year of study<input name="year" value="<%=student.year%>" maxlength="25"></label>
+<label>About me<textarea name="bio" maxlength="300"><%=student.bio%></textarea></label>
+<button>Save profile</button>
+</form>
+<% }else{ %>
+<p><%=student.branch%> <%=student.year%></p><p><%=student.bio%></p>
+<a class="btn" href="/messages/<%=student.id%>">Message</a>
+<% } %>
+<h3>Posts</h3>
+<% for(const post of posts){ %><a class="entry" href="/posts/<%=post.id%>"><%=post.title%> · <%=post.kind%></a><% } %>
+</section>

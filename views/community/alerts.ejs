@@ -1,0 +1,6 @@
+<% layout("layouts/boilerplate") %>
+<section class="panel"><h2>Notifications</h2>
+<% if(alerts.length){ %><form method="post" action="/alerts/read"><button>Mark all read</button></form><% }else{ %><p>All caught up.</p><% } %>
+<% for(const alert of alerts){ %>
+<a class="entry" href="<%=alert.link%>"><%=alert.read?'':'● '%><%=alert.chat?'New message · ':''%><%=alert.text%><br><small><%=alert.createdAt.toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})%> IST</small></a>
+<% } %></section>

@@ -3,7 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/campus.svg">
     <title>CampusConnect · NIT Silchar</title>
+    <link rel="stylesheet" href="/grid/bootstrap-utilities.min.css">
+    <link rel="stylesheet" href="/icons/bootstrap-icons.min.css">
+    <script src="/theme.js"></script>
+    <% if(curruser){ %><script defer src="/socket.io/socket.io.js"></script><script defer src="/live.js"></script><% } %>
     <link rel="stylesheet" href="/style.css">
     <script defer src="/ui.js">
     </script>

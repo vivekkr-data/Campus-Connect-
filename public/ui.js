@@ -10,11 +10,17 @@ if (kind) {
       fields[key].required = show;
       fields[key].parentElement.hidden = !show;
     }
+    for (const label of document.querySelectorAll("[data-kinds]")) {
+      label.hidden = !label.dataset.kinds.split(" ").includes(kind.value);
+      const input = label.querySelector("input,select");
+      input.disabled = label.hidden;
+      input.required = !label.hidden;
+    }
     const pdf = kind.value === "Resources";
     fields.file.required = pdf && fields.file.dataset.new === "true";
     fields.file.accept = pdf ? "application/pdf" : "image/jpeg,image/png";
     document.querySelector("#tag").firstChild.textContent = pdf
-      ? "Branch, semester & subject"
+      ? "Subject"
       : "Location";
   }
   kind.onchange = update;

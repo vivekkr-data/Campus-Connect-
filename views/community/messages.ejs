@@ -1,0 +1,12 @@
+<% layout("layouts/boilerplate") %>
+<section class="panel">
+<h2>Messages</h2>
+<div class="tabs"><% for(const user of contacts){ %><a href="/messages/<%=user.id%>"><%=user.name%></a><% } %></div>
+<% if(peer){ %>
+<h3><%=peer.name%></h3>
+<div id="history" aria-live="polite"></div>
+<form id="chat" method="post" action="/messages/<%=peer.id%>">
+<input required name="text" maxlength="1000" aria-label="Message" placeholder="Write a message…" autocomplete="off"><button>Send</button>
+</form>
+<% }else{ %><p>Select a conversation or open a campus post to message its author.</p><% } %>
+</section>
